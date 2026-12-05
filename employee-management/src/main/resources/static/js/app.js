@@ -6,6 +6,23 @@ const rows = document.getElementById('employeeRows');
 const alertRegion = document.getElementById('alertRegion');
 const today = new Date().toISOString().slice(0, 10);
 document.getElementById('doj').max = today;
+const empNameInput = document.getElementById('empName');
+const genderInputs = [...form.querySelectorAll('input[name="gender"]')];
+const genderFeedback = document.getElementById('genderFeedback');
+
+function setGenderFeedbackVisible(visible) {
+  genderFeedback.classList.toggle('d-block', visible);
+}
+
+empNameInput.addEventListener('beforeinput', (event) => {
+  if (event.data && /[^A-Za-z]/.test(event.data)) event.preventDefault();
+});
+empNameInput.addEventListener('input', () => {
+  const cleanValue = empNameInput.value.replace(/[^A-Za-z]/g, '');
+  if (empNameInput.value !== cleanValue) empNameInput.value = cleanValue;
+});
+genderInputs.forEach((input) => input.addEventListener('change', () => setGenderFeedbackVisible(false)));
+form.addEventListener('reset', () => setGenderFeedbackVisible(false));
 
 function showAlert(message, type = 'danger') {
   alertRegion.className = `alert alert-${type} alert-dismissible fade show`;
@@ -81,6 +98,7 @@ async function loadEmployees(url = API, label = 'Showing all employees') {
 
 function openCreate() {
   form.reset(); form.classList.remove('was-validated');
+  setGenderFeedbackVisible(false);
   document.getElementById('empNo').value = '';
   document.getElementById('employeeModalTitle').textContent = 'Add employee';
   document.getElementById('saveEmployeeBtn').textContent = 'Save employee';
@@ -89,10 +107,11 @@ function openCreate() {
 
 function openEdit(employee) {
   form.reset(); form.classList.remove('was-validated');
+  setGenderFeedbackVisible(false);
   document.getElementById('empNo').value = employee.empNo;
   document.getElementById('empName').value = employee.empName;
   document.getElementById('doj').value = employee.doj;
-  document.getElementById('gender').value = employee.gender;
+  genderInputs.forEach((input) => { input.checked = input.value === employee.gender; });
   document.getElementById('bsalary').value = employee.bsalary;
   document.getElementById('employeeModalTitle').textContent = 'Edit employee';
   document.getElementById('saveEmployeeBtn').textContent = 'Save changes';
@@ -104,10 +123,11 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const dojInput = document.getElementById('doj');
   dojInput.setCustomValidity(dojInput.value && dojInput.value > today ? 'Date cannot be in the future' : '');
-  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  if (!form.checkValidity()) { form.classList.add('was-validated'); setGenderFeedbackVisible(!form.querySelector('input[name="gender"]:checked')); return; }
+  setGenderFeedbackVisible(false);
   const empNo = document.getElementById('empNo').value;
   const payload = { empName: document.getElementById('empName').value.trim(), doj: dojInput.value,
-    gender: document.getElementById('gender').value, bsalary: Number(document.getElementById('bsalary').value) };
+    gender: form.querySelector('input[name="gender"]:checked').value, bsalary: Number(document.getElementById('bsalary').value) };
   const saveButton = document.getElementById('saveEmployeeBtn'); saveButton.disabled = true;
   try {
     await request(empNo ? `${API}/${empNo}` : API, { method: empNo ? 'PUT' : 'POST', body: JSON.stringify(payload) });
