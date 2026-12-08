@@ -94,3 +94,11 @@ The application follows a classic **layered client–server architecture** packa
 +-----------------------------------------------------------------------+
 |                     MySQL 8.0 (employee_db.employee)                |
 +-----------------------------------------------------------------------+
+
+
+
+
+
+
+<img width="1812" height="858" alt="image" src="https://github.com/user-attachments/assets/32ef0cd6-c849-42bf-822a-f75af11a2df4" />
+<img width="688" height="620" alt="image" src="https://github.com/user-attachments/assets/f40ab181-4397-4bb5-8318-00e3d4d631b0" />
