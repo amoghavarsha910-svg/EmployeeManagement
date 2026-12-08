@@ -100,5 +100,4 @@ The application follows a classic **layered client–server architecture** packa
 
 
 
-<img width="1812" height="858" alt="image" src="https://github.com/user-attachments/assets/32ef0cd6-c849-42bf-822a-f75af11a2df4" />
-<img width="688" height="620" alt="image" src="https://github.com/user-attachments/assets/f40ab181-4397-4bb5-8318-00e3d4d631b0" />
+<img width="727" height="700" alt="Screenshot 2026-12-08 101531" src="https://github.com/user-attachments/assets/4b9fec3f-81ad-48b4-b828-943533166325" />
