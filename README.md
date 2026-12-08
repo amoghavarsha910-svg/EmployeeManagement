@@ -99,6 +99,6 @@ The application follows a classic **layered client–server architecture** packa
 
 
 
-<img width="1857" height="885" alt="image1" src="https://github.com/user-attachments/assets/6dd5438a-a05a-474b-bb33-e6f5e3374cb5" />
+![PeopleOps Employee Directory and Workforce Reports](https://github.com/user-attachments/assets/6dd5438a-a05a-474b-bb33-e6f5e3374cb5)
 
-<img width="727" height="700" alt="image2" src="https://github.com/user-attachments/assets/4474feeb-becc-4c9e-8a67-98ea876e0abc" />
+![PeopleOps Add Employee Modal](https://github.com/user-attachments/assets/4474feeb-becc-4c9e-8a67-98ea876e0abc)
