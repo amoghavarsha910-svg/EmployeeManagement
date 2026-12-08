@@ -22,9 +22,9 @@ There is a need for a centralized, reliable web application and REST API that:
 ### Problems Solved
 1. **Structured Employee Lifecycle Management (CRUD):** Add new employees, view the complete directory with total headcount, edit existing employee attributes, and remove records with changes persisted in MySQL.
 2. **Instant Workforce Reporting & Filtering:** Query subsets of employees quickly by:
-   - **Name prefix** (`/api/v1/employees/reports/prefix?letter=...`)
-   - **Minimum experience in years** (`/api/v1/employees/reports/experience?years=...`)
-   - **Minimum basic salary** (`/api/v1/employees/reports/salary?minSalary=...`)
+  - **Name prefix** (`/api/v1/employees/reports/prefix?letter=...`)
+  - **Minimum experience in years** (`/api/v1/employees/reports/experience?years=...`)
+  - **Minimum basic salary** (`/api/v1/employees/reports/salary?minSalary=...`)
 3. **Consistent API Contracts & Error Handling:** Separates persistence entities (`Employee`) from API payloads (`EmployeeDTO`), handles missing records cleanly via `EmployeeNotFoundException`, and formats unexpected or invalid requests through a centralized `ApiExceptionHandler`.
 4. **Reproducible Local Setup:** Uses Maven Wrapper (`mvnw` / `mvnw.cmd`) and explicit MySQL schema mapping (`employee_db.employee`) so the project builds and runs consistently across environments.
 
@@ -94,11 +94,3 @@ The application follows a classic **layered client–server architecture** packa
 +-----------------------------------------------------------------------+
 |                     MySQL 8.0 (employee_db.employee)                |
 +-----------------------------------------------------------------------+
-
-
-
-
-
-![PeopleOps Employee Directory and Workforce Reports](https://github.com/user-attachments/assets/6dd5438a-a05a-474b-bb33-e6f5e3374cb5)
-
-![PeopleOps Add Employee Modal](https://github.com/user-attachments/assets/4474feeb-becc-4c9e-8a67-98ea876e0abc)
