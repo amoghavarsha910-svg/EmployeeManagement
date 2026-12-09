@@ -94,3 +94,16 @@ The application follows a classic **layered client–server architecture** packa
 +-----------------------------------------------------------------------+
 |                     MySQL 8.0 (employee_db.employee)                |
 +-----------------------------------------------------------------------+
+
+
+
+## Screenshots
+
+### 1. Home Screen
+
+![Employee Management Home Screen](Screenshot%202026-12-09%20090339.png)
+
+### 2. Add Employee & Employee Display
+
+![Add Employee and Employee Display](Screenshot%202026-12-09%20090355.png)
+
