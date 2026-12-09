@@ -101,9 +101,8 @@ The application follows a classic **layered client–server architecture** packa
 
 ### 1. Home Screen
 
-![Employee Management Home Screen](Screenshot%202026-12-09%20090339.png)
+![Home Screen](https://github.com/amoghavarsha910-svg/EmployeeManagement/blob/main/Screenshot%202026-12-09%20090339.png)
 
 ### 2. Add Employee & Employee Display
 
-![Add Employee and Employee Display](Screenshot%202026-12-09%20090355.png)
-
+![Add Employee and Employee Display](https://github.com/amoghavarsha910-svg/EmployeeManagement/blob/main/Screenshot%202026-12-09%20090355.png)
